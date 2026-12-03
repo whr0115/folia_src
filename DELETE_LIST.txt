@@ -1,0 +1,52 @@
+覆盖包使用方式：把本 zip 内的 assets/ 与 smali_classes2/ 直接解压到反编译项目
+base_src/ 根目录覆盖（没列到的文件一律不动）。覆盖完成后，再按下面清单删除文件，
+最后用 Apktool M 回编译、签名、安装。
+
+============================================================
+一、必须删除（体积大头：48MB so + 53MB 内置模组 + Node 运行时）
+============================================================
+1. lib/arm64-v8a/libnode.so                    （48MB libnode）
+2. lib/arm64-v8a/libfolia-node-native.so      （模组原生桥，随 Node 一起删）
+3. assets/folia-node/                         （整个目录：modSystem/*.cjs、host.js、electron-shim.cjs、node_modules/fflate 等）
+4. assets/public/mods/                        （整个目录：builtin/ 下 5 套内置模组，约 53MB）
+5. assets/public/mod-export.html              （模组导出页入口）
+
+删完这 5 项，APK 体积与首次解压/扫描开销立刻下来。
+
+============================================================
+二、可选删除（建议第一次先别删，验证能开机后再说）
+============================================================
+以下 10 个 smali 已通过改好的 MainActivity.smali 完全断开注册与构造，
+运行时不会再被加载，留着不占常驻内存、不影响冷启动。
+物理删除它们只是为了「不留残骸」，但同目录其它类（OverlayBridge、
+OverlayWindowManager、NativeLyricsBridge、DeviceMetrics）可能被悬浮歌词/
+壁纸功能复用，误删会造成 NoClassDefFoundError，所以整个 mods 目录不要一键清空。
+
+smali_classes2/top/izuna/foliamajor/mods/FoliaModsPlugin.smali
+smali_classes2/top/izuna/foliamajor/mods/FoliaModsPlugin$$ExternalSyntheticLambda0.smali
+smali_classes2/top/izuna/foliamajor/mods/FoliaModsPlugin$$ExternalSyntheticLambda1.smali
+smali_classes2/top/izuna/foliamajor/mods/FoliaModsPlugin$$ExternalSyntheticLambda2.smali
+smali_classes2/top/izuna/foliamajor/mods/FoliaNodeRuntime.smali
+smali_classes2/top/izuna/foliamajor/mods/FoliaNodeRuntime$1.smali
+smali_classes2/top/izuna/foliamajor/mods/FoliaNodeRuntime$$ExternalSyntheticLambda0.smali
+smali_classes2/top/izuna/foliamajor/mods/FoliaNodeRuntime$$ExternalSyntheticLambda1.smali
+smali_classes2/top/izuna/foliamajor/mods/FoliaNodeRuntime$MessageListener.smali
+smali_classes2/top/izuna/foliamajor/mods/ModRouteProcessor.smali
+
+保留（不要删）：
+smali_classes2/top/izuna/foliamajor/mods/DeviceMetrics.smali
+smali_classes2/top/izuna/foliamajor/mods/NativeLyricsBridge.smali
+smali_classes2/top/izuna/foliamajor/mods/OverlayBridge*.smali
+smali_classes2/top/izuna/foliamajor/mods/OverlayWindowManager*.smali
+
+============================================================
+三、不要动的东西（重要）
+============================================================
+- assets/public/assets/ 下所有 js（含 browser-DPIMLk6l.js、bootstrap-CurVRmIE.js、
+  folium-icons/ 图标 chunk）一律保留：它们是 lazy chunk 的引用图，删了会让
+  动态 import 404。
+- assets/public/index.html、capacitor.plugins.json、AndroidManifest.xml、
+  res/、apktool.json、unknown/ 一律不动。
+- lib/arm64-v8a/ 下除 libnode.so、libfolia-node-native.so 外的 12 个 so
+  （ffmpeg / onnxruntime 等）一律保留，播放与 AI 功能要用。
+- assets/models/、assets/qishui/、assets/dexopt/ 一律保留。

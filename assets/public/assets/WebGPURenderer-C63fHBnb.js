@@ -1,0 +1,1 @@
+import{WebGPURenderer as e}from"./lib-B2pHsROk.js";export{e as WebGPURenderer};

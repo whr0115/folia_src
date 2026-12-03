@@ -1,0 +1,1 @@
+import{i as e}from"./rolldown-runtime-Dd_uD5pT.js";import{wl as t}from"./lucide-icons-BWu_rwET.js";import{Qa as n}from"./noLyricLines-wsnWAFVi.js";import{i as r,r as i}from"./lyricRenderQualityPin-C79J5lBX.js";var a=e(t(),1),o=e=>{let t=r(),o=i(),s=t?void 0:e?.scale,c=t?void 0:e?.antialias;return(0,a.useMemo)(()=>n(o,s&&c?{scale:s,antialias:c}:null),[o,s,c])};export{o as t};

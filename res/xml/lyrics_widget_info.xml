@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider
+    android:description="@string/lyrics_widget_description"
+    android:minWidth="300.0dip"
+    android:minHeight="140.0dip"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/lyrics_widget"
+    android:resizeMode="none"
+    android:minResizeWidth="300.0dip"
+    android:minResizeHeight="140.0dip"
+    android:widgetCategory="home_screen"
+    android:previewLayout="@layout/lyrics_widget"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    xmlns:android="http://schemas.android.com/apk/res/android" />

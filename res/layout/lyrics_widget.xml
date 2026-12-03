@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    android:id="@id/lyrics_widget_root"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView
+        android:id="@id/lyrics_widget_image"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:scaleType="fitXY"
+        android:contentDescription="@string/lyrics_widget_description" />
+    <LinearLayout
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:paddingBottom="6.0dip"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:paddingStart="14.0dip"
+        android:paddingEnd="14.0dip">
+        <TextView
+            android:id="@id/lyrics_widget_previous"
+            android:background="@android:color/transparent"
+            android:layout_width="0.0dip"
+            android:layout_height="wrap_content"
+            android:minHeight="38.0dip"
+            android:layout_weight="1.0"
+            android:contentDescription="@string/lyrics_widget_previous" />
+        <TextView
+            android:id="@id/lyrics_widget_play_pause"
+            android:background="@android:color/transparent"
+            android:layout_width="0.0dip"
+            android:layout_height="wrap_content"
+            android:minHeight="38.0dip"
+            android:layout_weight="1.0"
+            android:contentDescription="@string/lyrics_widget_play_pause" />
+        <TextView
+            android:id="@id/lyrics_widget_next"
+            android:background="@android:color/transparent"
+            android:layout_width="0.0dip"
+            android:layout_height="wrap_content"
+            android:minHeight="38.0dip"
+            android:layout_weight="1.0"
+            android:contentDescription="@string/lyrics_widget_next" />
+    </LinearLayout>
+</FrameLayout>
